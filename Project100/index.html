@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project100 | Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <header class="top-bar">
+      <h1>Project100 | Habit Tracker</h1>
+
+      <div class="header-actions">
+        <button id="today-button" class="text-button" type="button">Today</button>
+
+        <div class="year-nav">
+          <button id="prev-year-button" class="nav-button" type="button" aria-label="Previous year">&larr;</button>
+          <span id="current-year" aria-live="polite">2026</span>
+          <button id="next-year-button" class="nav-button" type="button" aria-label="Next year">&rarr;</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-section" aria-label="Statistics">
+      <div class="panel stat-card">
+        <p class="stat-label">Total completed</p>
+        <p class="stat-value" id="total-completed">0</p>
+      </div>
+      <div class="panel stat-card">
+        <p class="stat-label">Current streak</p>
+        <p class="stat-value" id="current-streak">0</p>
+      </div>
+      <div class="panel stat-card">
+        <p class="stat-label">Longest streak</p>
+        <p class="stat-value" id="longest-streak">0</p>
+      </div>
+      <div class="panel stat-card">
+        <p class="stat-label">Completion</p>
+        <p class="stat-value" id="completion-percent">0%</p>
+      </div>
+    </section>
+
+    <section class="panel calendar-section" aria-label="Yearly activity">
+      <div class="month-labels" id="month-labels"></div>
+
+      <div class="calendar-body">
+        <div class="weekday-labels" aria-hidden="true">
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+          <span>Sat</span>
+          <span>Sun</span>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span>Less</span>
+        <span class="legend-square level-0"></span>
+        <span class="legend-square level-1"></span>
+        <span class="legend-square level-2"></span>
+        <span class="legend-square level-3"></span>
+        <span class="legend-square level-4"></span>
+        <span>More</span>
+      </div>
+    </section>
+
+    <div class="habits-section">
+
+      <section class="panel" aria-labelledby="habits-title">
+        <h2 id="habits-title" class="panel-title">Habits</h2>
+
+        <form id="add-habit-form" class="add-habit-form">
+          <label for="new-habit-input" class="visually-hidden">New habit name</label>
+          <input type="text" id="new-habit-input" placeholder="New habit, e.g. Reading" maxlength="60" autocomplete="off" required>
+          <button type="submit" class="primary-button">Add habit</button>
+        </form>
+
+        <ul id="habit-list" class="habit-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="selected-date-title">
+        <div class="day-header">
+          <h2 id="selected-date-title" class="panel-title">Select a day</h2>
+          <p id="day-summary" class="day-summary"></p>
+        </div>
+
+        <ul id="day-checklist-items" class="checklist"></ul>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
